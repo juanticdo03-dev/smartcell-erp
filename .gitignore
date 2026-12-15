@@ -1,0 +1,44 @@
+# Evidencias multimedia locales (conservando carpetas y configuraciones)
+uploads/repairs/*
+!uploads/repairs/.htaccess
+!uploads/repairs/.gitkeep
+
+# Variables de entorno y credenciales
+.env
+.env.local
+.env.*
+!.env.example
+
+# Basura del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Scripts temporales de testing y utilitarios
+*.tmp
+test.php
+arreglar.php
+check_ids.py
+audit.php
+cambiar_clave.php
+
+# Credenciales privadas
+api/config/secrets.php
+
+uploads/ventas/*
+!uploads/ventas/.htaccess
+!uploads/ventas/.gitkeep
+
+api.zip
+database.zip
+scripts.zip
+
+# Fotos de productos subidas desde la importación de Excel
+uploads/productos/*
+!uploads/productos/.gitkeep
+
+# Fotos temporales enviadas desde el celular (se borran solas)
+uploads/capturas/*
+!uploads/capturas/.htaccess

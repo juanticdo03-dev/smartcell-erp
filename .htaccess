@@ -1,0 +1,42 @@
+# Desactivar el listado de directorios
+Options -Indexes
+
+# Reservar las rutas del sandbox: nunca deben llegar a la aplicación en Apache.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)__nexus_test [F,L,NC]
+</IfModule>
+<FilesMatch "(?i)^(nexus_inventory_router\.php|__nexus_test.*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Proteger archivos sensibles, respaldos, bases de datos y logs
+<FilesMatch "\.(zip|tar|gz|rar|sql|env|git|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Proteger archivos de configuración específicos
+<FilesMatch "^(composer\.json|package\.json|config\.php|db\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Codificación UTF-8 predeterminada
+AddDefaultCharset UTF-8

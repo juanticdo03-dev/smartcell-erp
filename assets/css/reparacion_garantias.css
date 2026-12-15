@@ -1,0 +1,307 @@
+#moduloGarantias {
+    --gar-text: #edf2ff;
+    --gar-soft: #a6b5cc;
+    --gar-panel: #111d30;
+    --gar-input: #0c1728;
+    --gar-border: #26374e;
+    --gar-accent: #818cf8;
+    --gar-green: #86efac;
+    --gar-amber: #fcd34d;
+    width: 100%; max-width: 1280px; min-width: 0; margin: 0 auto;
+    color: var(--gar-text); color-scheme: dark;
+}
+#moduloGarantias *, #moduloGarantias *::before, #moduloGarantias *::after { box-sizing: border-box; }
+#moduloGarantias [hidden] { display: none !important; }
+#moduloGarantias .gar-header, #moduloGarantias .gar-linea {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+#moduloGarantias .gar-header { margin-bottom: 24px; }
+#moduloGarantias h1 { color: #f8fafc; font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; margin: 5px 0 8px; }
+#moduloGarantias h2 { color: #f8fafc; font-size: 1.1rem; font-weight: 750; margin: 0; }
+#moduloGarantias p, #moduloGarantias small { color: var(--gar-soft); font-size: .85rem; line-height: 1.55; margin: 0; }
+#moduloGarantias .gar-eyebrow { color: #a5b4fc; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+#moduloGarantias .gar-panel {
+    background: linear-gradient(160deg,#142137,#101a2b); border: 1px solid var(--gar-border);
+    border-radius: 18px; padding: 21px; margin-bottom: 18px; min-width: 0;
+    box-shadow: 0 12px 34px #00000025;
+}
+#moduloGarantias .gar-resumen { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+#moduloGarantias .gar-stat { position: relative; overflow: hidden; transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+#moduloGarantias .gar-stat::before { content:''; position:absolute; inset:0 0 auto; height: 3px; background: linear-gradient(90deg,#6366f1,#38bdf8); }
+#moduloGarantias .gar-stat:nth-child(2)::before { background: linear-gradient(90deg,#16a34a,#4ade80); }
+#moduloGarantias .gar-stat:nth-child(3)::before { background: linear-gradient(90deg,#d97706,#fbbf24); }
+#moduloGarantias .gar-stat span { display:block; font-size:.84rem; color:var(--gar-soft); }
+#moduloGarantias .gar-stat strong { display:block; font-size:2rem; line-height:1.2; color:#f8fafc; font-weight:800; margin-top:8px; font-variant-numeric:tabular-nums; }
+#moduloGarantias #garVigentes { color:var(--gar-green); }
+#moduloGarantias #garPrioritarias { color:var(--gar-amber); }
+#moduloGarantias .gar-stat:hover { transform:translateY(-3px); border-color:#6366f1; box-shadow:0 12px 24px #0004; }
+#moduloGarantias .gar-link, #moduloGarantias .gar-btn, #moduloGarantias .gar-actions button {
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:10px;
+    min-height:38px; padding:9px 14px; font-size:.82rem; font-weight:700; cursor:pointer;
+    text-decoration:none; transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#moduloGarantias .gar-link { border:1px solid #354963; background:#1a293f; color:#e2e8f0; }
+#moduloGarantias .gar-btn { border:1px solid #7067ff; background:linear-gradient(135deg,#6354df,#3459da); color:#fff; }
+#moduloGarantias .gar-link:hover, #moduloGarantias .gar-btn:hover, #moduloGarantias .gar-actions button:hover { border-color:#818cf8; box-shadow:0 5px 18px #6366f125; }
+#moduloGarantias button:not(:disabled):hover { transform:translateY(-2px); }
+#moduloGarantias button:not(:disabled):active { transform:scale(.97); }
+#moduloGarantias button:disabled { opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+#moduloGarantias .gar-aviso { border:1px solid #2e5279; background:#132c45; color:#bae6fd; border-radius:10px; padding:12px 15px; margin-bottom:15px; }
+#moduloGarantias .gar-aviso[data-error="true"] { background:#3b1b2b; color:#fda4af; border-color:#76354a; }
+#moduloGarantias .gar-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+#moduloGarantias .gar-form label, #moduloGarantias .gar-filtros label { display:flex; flex-direction:column; gap:6px; font-size:.82rem; font-weight:650; color:#c8d4e7; }
+#moduloGarantias input:not([type="checkbox"]), #moduloGarantias select, #moduloGarantias textarea {
+    width:100%; min-width:0; border:1px solid #34465f; border-radius:10px; padding:11px 12px;
+    background:var(--gar-input); color:var(--gar-text); font-size:.86rem; outline:none;
+    transition:border-color .2s ease,box-shadow .2s ease;
+}
+#moduloGarantias input::placeholder, #moduloGarantias textarea::placeholder { color:#8597b0; }
+#moduloGarantias input[readonly] { background:#1b2a3f; }
+#moduloGarantias textarea { resize:vertical; min-height:82px; }
+#moduloGarantias input:focus, #moduloGarantias select:focus, #moduloGarantias textarea:focus { border-color:#818cf8; box-shadow:0 0 0 3px #6366f127; }
+#moduloGarantias .gar-form label.gar-confirm { grid-column:1/-1; flex-direction:row; align-items:flex-start; gap:10px; font-weight:500; line-height:1.45; }
+#moduloGarantias .gar-confirm input { width:17px; height:17px; min-width:17px; margin-top:2px; accent-color:#6366f1; }
+#moduloGarantias .gar-form-actions { grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+#moduloGarantias .gar-sugerencias { grid-column:1/-1; padding:16px; background:#0d1b2c; border:1px solid #31455f; border-radius:12px; }
+#moduloGarantias .gar-sugerencias h3 { color:#e2e8f0; font-weight:750; font-size:.95rem; margin:0 0 5px; }
+#moduloGarantias #garSugerenciasResultado { margin-top:12px; color:#a6b5cc; font-size:.82rem; }
+#moduloGarantias .gar-candidatos { display:grid; gap:8px; }
+#moduloGarantias .gar-candidato { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:11px; border:1px solid #35516c; border-radius:9px; background:#16273d; }
+#moduloGarantias .gar-filtros { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+#moduloGarantias .gar-filtros .gar-filtro-buscar { flex:2; min-width:190px; }
+#moduloGarantias .gar-filtros label:not(.gar-filtro-buscar) { flex:1; min-width:165px; }
+#moduloGarantias .gar-filtros > button { align-self:end; }
+#moduloGarantias .gar-scroll { overflow-x:auto; border:1px solid var(--gar-border); border-radius:12px; }
+#moduloGarantias .gar-tabla { width:100%; min-width:800px; border-collapse:collapse; font-size:.82rem; }
+#moduloGarantias .gar-tabla th, #moduloGarantias .gar-tabla td { text-align:left; padding:12px 10px; border-bottom:1px solid #27374c; vertical-align:middle; }
+#moduloGarantias .gar-tabla th { background:#0c1728; color:#a6b5cc; font-size:.7rem; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+#moduloGarantias .gar-tabla td { color:#e2e8f0; background:#111d30; transition:background .18s ease; }
+#moduloGarantias .gar-tabla tr:hover td { background:#1a2a40; }
+#moduloGarantias .gar-tabla td:nth-child(2) { min-width:155px; overflow-wrap:anywhere; }
+#moduloGarantias .gar-sub { font-size:.72rem; color:#9daec5; margin-top:4px; }
+#moduloGarantias .gar-chip, #moduloGarantias .gar-return-badge, #moduloGarantias .gar-priority-badge, #moduloGarantias .gar-normal-badge {
+    display:inline-flex; align-items:center; gap:7px; padding:6px 9px; border-radius:8px; font-size:.72rem; font-weight:700; border:1px solid #3b4b61; background:#243247; color:#cbd5e1;
+}
+#moduloGarantias .gar-chip[data-state="vigente"], #moduloGarantias .gar-priority-badge { background:#12382e; border-color:#286248; color:#86efac; }
+#moduloGarantias .gar-chip[data-state="vencida"], #moduloGarantias .gar-chip[data-state="anulada"] { background:#402333; color:#fda4af; border-color:#70354a; }
+#moduloGarantias .gar-chip[data-state="pendiente"] { background:#3b301e; color:#fcd34d; border-color:#745526; }
+#moduloGarantias .gar-tabla tr.gar-priority td { background:#142a29; }
+#moduloGarantias .gar-tabla tr.gar-priority td:first-child { border-left:3px solid #22c55e; }
+#moduloGarantias .gar-tabla tr.gar-return td { background:#34291d; border-bottom-color:#70502a; animation:garReturnGlow 2.7s ease-in-out 3; }
+#moduloGarantias .gar-tabla tr.gar-return td:first-child { border-left:4px solid #f59e0b; }
+#moduloGarantias .gar-tabla tr.gar-return:hover td { background:#433322; }
+#moduloGarantias .gar-return-badge { background:#593b16; border-color:#a16b24; color:#fcd34d; }
+#moduloGarantias .gar-pulse-dot { width:8px; height:8px; flex-shrink:0; border-radius:50%; background:#fbbf24; animation:garPulse 1.6s ease-out 5; }
+#moduloGarantias .gar-actions { white-space:nowrap; }
+#moduloGarantias .gar-actions button { min-height:32px; margin:2px; padding:5px 8px; font-size:.74rem; background:#202b50; border:1px solid #46558f; color:#c7d2fe; }
+#moduloGarantias .gar-actions button[data-anular="1"] { background:#3b2331; border-color:#72405a; color:#fda4af; }
+#moduloGarantias .gar-actions button[data-anular="0"] { background:#17372f; border-color:#2d6550; color:#86efac; }
+#moduloGarantias .gar-high { color:#86efac; }
+#moduloGarantias .gar-paginacion { display:flex; align-items:center; justify-content:flex-end; gap:12px; flex-wrap:wrap; margin-top:16px; color:var(--gar-soft); font-size:.8rem; }
+#moduloGarantias .gar-nota { margin-top:12px; }
+#moduloGarantias button:focus-visible, #moduloGarantias a:focus-visible, #moduloGarantias input:focus-visible, #moduloGarantias select:focus-visible, #moduloGarantias textarea:focus-visible { outline:2px solid #a5b4fc; outline-offset:2px; }
+@keyframes garFadeIn { from {opacity:0; transform:translateY(7px);} to {opacity:1; transform:translateY(0);} }
+@keyframes garReturnGlow { 0%,100% {background-color:#34291d;} 50% {background-color:#48351f;} }
+@keyframes garPulse { from {box-shadow:0 0 0 0 #fbbf2470;} to {box-shadow:0 0 0 7px #fbbf2400;} }
+#moduloGarantias .gar-header, #moduloGarantias .gar-panel, #moduloGarantias .gar-row-animated { animation:garFadeIn .38s ease both; }
+#moduloGarantias .gar-row-animated:nth-child(2) {animation-delay:.04s;}
+#moduloGarantias .gar-row-animated:nth-child(3) {animation-delay:.08s;}
+#moduloGarantias .gar-row-animated:nth-child(4) {animation-delay:.12s;}
+@media (max-width:800px) {
+    #moduloGarantias .gar-resumen, #moduloGarantias .gar-form { grid-template-columns:1fr; }
+    #moduloGarantias .gar-panel {padding:16px;}
+    #moduloGarantias .gar-filtros label, #moduloGarantias .gar-filtros .gar-filtro-buscar {flex-basis:100%;min-width:0;}
+    #moduloGarantias .gar-paginacion {justify-content:space-between;}
+}
+@media (prefers-reduced-motion:reduce) { #moduloGarantias *, #moduloGarantias *::before, #moduloGarantias *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* Identificación del cliente vinculado a la reparación */
+#moduloGarantias .gar-cliente-nombre {
+    font-size: .80rem; font-weight: 650; color: #c7d2fe;
+    margin-top: 5px; overflow-wrap: anywhere;
+}
+#moduloGarantias .gar-cliente-info {
+    display: block; padding: 9px 12px; margin-top: 4px;
+    background: #182741; color: #c7d2fe;
+    border: 1px solid #354963; border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+/* Centro de garantías: selección por cliente, tarjetas y flujo guiado */
+#moduloGarantias .gar-tabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#moduloGarantias .gar-tabs button.gar-stat { text-align:left; cursor:pointer; border:1px solid var(--gar-border); color:var(--gar-text); }
+#moduloGarantias .gar-tabs button[aria-pressed="true"] { border-color:#818cf8; box-shadow:0 0 0 2px #6366f14d; }
+#moduloGarantias .gar-tabs button:nth-child(1)::before { background:#fbbf24; }
+#moduloGarantias .gar-tabs button:nth-child(4)::before { background:#fb7185; }
+#moduloGarantias #garRetornos {color:#fcd34d;} #moduloGarantias #garPorVencer {color:#93c5fd;} #moduloGarantias #garVencidas {color:#fda4af;}
+#moduloGarantias .gar-tabs small {display:block;margin-top:6px;}
+#moduloGarantias .gar-selected {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#192942;border:1px solid #354963;border-radius:12px;padding:15px;margin:16px 0;}
+#moduloGarantias .gar-selected strong {font-size:1.05rem;color:#dbeafe;font-weight:750;}
+#moduloGarantias .gar-coverage {grid-column:1/-1;background:#382b1c;border:1px solid #795722;border-radius:10px;color:#fcd34d;padding:12px;font-weight:650;}
+#moduloGarantias .gar-wide {grid-column:1/-1;}
+#moduloGarantias .gar-candidato {margin-top:8px;}
+#moduloGarantias .gar-candidato.gar-chosen {border-color:#fbbf24;background:#352a1d;}
+#moduloGarantias #garNueva {margin-top:12px;}
+#moduloGarantias .gar-records {display:grid;gap:10px;min-width:0;}
+#moduloGarantias .gar-record {display:grid;grid-template-columns:minmax(170px,1.5fr) minmax(110px,1fr) minmax(120px, .9fr) minmax(120px,auto);align-items:center;gap:14px;border:1px solid #293b51;border-left:4px solid #34465f;border-radius:12px;background:#101c2e;padding:14px;transition:background .2s,border-color .2s,transform .2s;}
+#moduloGarantias .gar-record:hover {border-color:#6075a5;background:#16263c;}
+#moduloGarantias .gar-record-main {min-width:0;overflow-wrap:anywhere;}
+#moduloGarantias .gar-record-main strong {color:#e7eeff;font-size:.95rem;font-weight:750;}
+#moduloGarantias .gar-record-state {display:flex;flex-direction:column;align-items:flex-start;gap:5px;}
+#moduloGarantias .gar-record-actions {display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+#moduloGarantias .gar-record-actions button {font-size:.78rem;min-height:35px;padding:7px 11px;}
+#moduloGarantias .gar-record.gar-priority {border-left-color:#22c55e;background:#142a29;}
+#moduloGarantias .gar-record.gar-return {border-left-color:#fbbf24;border-color:#795722;border-left-color:#fbbf24;background:#34291d;animation:garReturnGlow 2.7s ease-in-out 3;}
+#moduloGarantias .gar-record.gar-return:hover {background:#433322;}
+#moduloGarantias .gar-record .gar-pulse-dot {display:inline-block;}
+#moduloGarantias .gar-empty {padding:18px;text-align:center;}
+#moduloGarantias .gar-editor {scroll-margin-top:16px;}
+#moduloGarantias #garFormAviso {margin:0;}
+@media(max-width:1100px){#moduloGarantias .gar-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}#moduloGarantias .gar-record{grid-template-columns:repeat(2,minmax(0,1fr));}#moduloGarantias .gar-record-actions{justify-content:flex-start;}}
+@media(max-width:600px){#moduloGarantias .gar-record{grid-template-columns:1fr;}#moduloGarantias .gar-tabs .gar-stat{padding:13px;}#moduloGarantias .gar-tabs small{font-size:.72rem;}#moduloGarantias .gar-record-priority{justify-self:start;}}
+@media(prefers-reduced-motion:reduce){#moduloGarantias *,#moduloGarantias *::before,#moduloGarantias *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* Tipo de cobertura y control rápido del estado */
+#moduloGarantias .gar-type {display:inline-flex;padding:4px 8px;border-radius:7px;background:#243247;color:#dbeafe;border:1px solid #3b4b61;font-size:.72rem;font-weight:650;}
+#moduloGarantias .gar-type[data-type="fabrica"] {background:#26375b;color:#b9d4ff;border-color:#456295;}
+#moduloGarantias .gar-type[data-type="tienda"] {background:#332b50;color:#ddd6fe;border-color:#5d4b82;}
+#moduloGarantias .gar-status-control {display:flex;flex-direction:column;gap:5px;font-size:.73rem;color:#b7c7dc;min-width:0;flex:1 1 100%;}
+#moduloGarantias .gar-status-control select {width:100%;font-size:.78rem;padding:8px 10px;background:#0c1728;}
+#moduloGarantias .gar-record-actions {min-width:0;}
+
+/* SmartCell ERP — animaciones y microinteracciones (v10).
+   Solo presentación. Mantiene los estados y el orden calculados por la API. */
+#moduloGarantias {
+    --gar-ease: cubic-bezier(.22,1,.36,1);
+}
+@keyframes garMotionEnter {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+}
+@keyframes garMotionLine {
+    0%,100% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+}
+@keyframes garMotionCount {
+    from { opacity:0; transform:translateY(5px) scale(.94); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes garMotionAmber {
+    0%,100% { box-shadow:0 0 0 0 #f59e0b12, inset 0 0 12px #f59e0b08; }
+    50% { box-shadow:0 0 0 2px #f59e0b22, inset 0 0 22px #f59e0b12; }
+}
+@keyframes garMotionGreen {
+    0%,100% { box-shadow:0 0 0 0 #22c55e08; }
+    50% { box-shadow:0 0 0 2px #22c55e18; }
+}
+@keyframes garMotionDot {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.65; transform:scale(.83); }
+}
+@keyframes garMotionLoading {
+    0%,100% { opacity:.86; }
+    50% { opacity:.65; }
+}
+/* Inicio y apertura de paneles */
+#moduloGarantias .gar-header,
+#moduloGarantias .gar-panel,
+#moduloGarantias .gar-selected,
+#moduloGarantias .gar-sugerencias,
+#moduloGarantias .gar-form,
+#moduloGarantias .gar-coverage,
+#moduloGarantias .gar-aviso,
+#moduloGarantias .gar-empty {
+    animation:garMotionEnter .48s var(--gar-ease) backwards;
+}
+/* Resumen: entrada escalonada, barra de luz y reacción al cursor */
+#moduloGarantias .gar-tabs .gar-stat:nth-child(1) { --gar-delay:0ms; --gar-light:#fbbf24; --gar-deep:#b45309; --gar-halo:#f59e0b30; }
+#moduloGarantias .gar-tabs .gar-stat:nth-child(2) { --gar-delay:65ms; --gar-light:#4ade80; --gar-deep:#15803d; --gar-halo:#22c55e28; }
+#moduloGarantias .gar-tabs .gar-stat:nth-child(3) { --gar-delay:130ms; --gar-light:#60a5fa; --gar-deep:#2563eb; --gar-halo:#60a5fa28; }
+#moduloGarantias .gar-tabs .gar-stat:nth-child(4) { --gar-delay:195ms; --gar-light:#fb7185; --gar-deep:#be123c; --gar-halo:#fb718528; }
+#moduloGarantias .gar-tabs .gar-stat {
+    animation-delay:var(--gar-delay,0ms);
+    transition:transform .25s var(--gar-ease), border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+#moduloGarantias .gar-tabs button.gar-stat::before {
+    background:linear-gradient(90deg,var(--gar-deep),var(--gar-light),#f1f5f9,var(--gar-light),var(--gar-deep));
+    background-size:300% 100%; animation:garMotionLine 5s ease-in-out infinite;
+    animation-delay:var(--gar-delay,0ms);
+}
+#moduloGarantias .gar-stat strong { animation:garMotionCount .55s var(--gar-ease) backwards; animation-delay:calc(var(--gar-delay,0ms) + 90ms); }
+#moduloGarantias .gar-tabs button.gar-stat:not(:disabled):hover {
+    transform:translateY(-5px); border-color:var(--gar-light); box-shadow:0 12px 26px #0005,0 0 16px var(--gar-halo);
+}
+#moduloGarantias .gar-tabs button.gar-stat[aria-pressed="true"] {
+    border-color:var(--gar-light); box-shadow:0 0 0 2px var(--gar-halo),0 8px 20px #0003;
+}
+/* Cada reparación entra al listado, también al buscar o cambiar un filtro. */
+#moduloGarantias .gar-record {
+    --gar-row-delay:0ms;
+    animation:garMotionEnter .42s var(--gar-ease) var(--gar-row-delay) backwards;
+    transition:background .22s ease,border-color .22s ease,transform .22s var(--gar-ease),box-shadow .22s ease;
+}
+#moduloGarantias .gar-record:nth-child(2) { --gar-row-delay:35ms; }
+#moduloGarantias .gar-record:nth-child(3) { --gar-row-delay:70ms; }
+#moduloGarantias .gar-record:nth-child(4) { --gar-row-delay:105ms; }
+#moduloGarantias .gar-record:nth-child(5) { --gar-row-delay:140ms; }
+#moduloGarantias .gar-record:nth-child(6) { --gar-row-delay:175ms; }
+#moduloGarantias .gar-record:nth-child(n+7) { --gar-row-delay:210ms; }
+#moduloGarantias .gar-record:hover, #moduloGarantias .gar-record:focus-within {
+    transform:translateY(-2px); box-shadow:0 8px 20px #0003; border-color:#6075a5;
+}
+#moduloGarantias .gar-record.gar-priority {
+    animation:garMotionEnter .42s var(--gar-ease) var(--gar-row-delay) backwards,garMotionGreen 3.6s ease-in-out infinite;
+}
+#moduloGarantias .gar-record.gar-priority:hover { background:#193531; border-color:#4ade80; }
+#moduloGarantias .gar-record.gar-return {
+    animation:garMotionEnter .42s var(--gar-ease) var(--gar-row-delay) backwards,garMotionAmber 2.8s ease-in-out infinite;
+}
+#moduloGarantias .gar-record.gar-return:hover { background:#433322; border-color:#fbbf24; }
+/* Etiquetas: un indicador vivo por estado, sin cambiar los textos. */
+#moduloGarantias .gar-chip::before {
+    content:""; flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:currentColor;
+    animation:garMotionDot 3s ease-in-out infinite;
+}
+#moduloGarantias .gar-chip[data-state="vencida"]::before,
+#moduloGarantias .gar-chip[data-state="anulada"]::before,
+#moduloGarantias .gar-chip[data-state="sin_garantia"]::before { animation:none; }
+#moduloGarantias .gar-return-badge .gar-pulse-dot { animation:garPulse 2s ease-out infinite; }
+#moduloGarantias .gar-chip, #moduloGarantias .gar-type,
+#moduloGarantias .gar-return-badge, #moduloGarantias .gar-priority-badge, #moduloGarantias .gar-normal-badge {
+    transition:transform .2s var(--gar-ease),filter .2s ease;
+}
+#moduloGarantias .gar-chip:hover, #moduloGarantias .gar-type:hover,
+#moduloGarantias .gar-return-badge:hover, #moduloGarantias .gar-priority-badge:hover,
+#moduloGarantias .gar-normal-badge:hover { transform:translateY(-2px); filter:brightness(1.15); }
+/* Botones, formularios, candidatos y controles manuales */
+#moduloGarantias .gar-btn, #moduloGarantias .gar-link {
+    transition:transform .2s var(--gar-ease),box-shadow .2s ease,filter .2s ease,border-color .2s ease;
+}
+#moduloGarantias .gar-btn { background-size:180% 100%; transition:transform .2s var(--gar-ease),box-shadow .2s ease,background-position .3s ease,border-color .2s ease; }
+#moduloGarantias .gar-btn:not(:disabled):hover { background-position:100% 50%; box-shadow:0 6px 20px #6366f14d; }
+#moduloGarantias .gar-link:not(:disabled):hover { transform:translateY(-2px); filter:brightness(1.12); }
+#moduloGarantias button:not(:disabled):active, #moduloGarantias a.gar-link:active { transform:scale(.97); }
+#moduloGarantias input:not([type="checkbox"]), #moduloGarantias select, #moduloGarantias textarea {
+    transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+#moduloGarantias input:not([type="checkbox"]):hover, #moduloGarantias select:hover, #moduloGarantias textarea:hover { border-color:#6378a1; }
+#moduloGarantias input:not([type="checkbox"]):focus, #moduloGarantias select:focus, #moduloGarantias textarea:focus {
+    background:#14223a; border-color:#818cf8; box-shadow:0 0 0 3px #6366f130;
+}
+#moduloGarantias .gar-candidato { animation:garMotionEnter .35s var(--gar-ease) backwards; transition:background .2s ease,border-color .2s ease,transform .2s var(--gar-ease); }
+#moduloGarantias .gar-candidato:hover { transform:translateY(-2px); border-color:#818cf8; }
+#moduloGarantias .gar-candidato.gar-chosen { border-color:#fbbf24; }
+#moduloGarantias #garTabla[aria-busy="true"] { animation:garMotionLoading 1.5s ease-in-out infinite; }
+/* Respeta la configuración de accesibilidad del sistema operativo. */
+@media (prefers-reduced-motion:reduce) {
+    #moduloGarantias *, #moduloGarantias *::before, #moduloGarantias *::after {
+        animation:none!important; transition:none!important; scroll-behavior:auto!important;
+    }
+    #moduloGarantias .gar-record:hover, #moduloGarantias .gar-record:focus-within,
+    #moduloGarantias .gar-tabs button.gar-stat:hover, #moduloGarantias .gar-candidato:hover,
+    #moduloGarantias button:not(:disabled):hover, #moduloGarantias button:not(:disabled):active,
+    #moduloGarantias .gar-link:hover, #moduloGarantias .gar-link:active,
+    #moduloGarantias .gar-chip:hover, #moduloGarantias .gar-type:hover,
+    #moduloGarantias .gar-return-badge:hover, #moduloGarantias .gar-priority-badge:hover,
+    #moduloGarantias .gar-normal-badge:hover { transform:none!important; }
+}

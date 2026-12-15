@@ -1,0 +1,29 @@
+{
+  "base_url": "http://127.0.0.1:18081",
+  "auth_token": "REPLACE_WITH_RANDOM_64_HEX_CHARACTERS",
+  "php_binary": "/absolute/path/to/php",
+  "php_ini": "/tmp/nexus-e1-php.ini",
+  "env": {
+    "DB_LOCAL_HOST": "127.0.0.1",
+    "DB_LOCAL_PORT": "13361",
+    "DB_LOCAL_NAME": "smartcell_test_nexus_e1_REPLACE_WITH_UNIQUE_ID",
+    "DB_LOCAL_USER": "REPLACE_WITH_ISOLATED_DB_USER",
+    "DB_LOCAL_PASS": "REPLACE_WITH_ISOLATED_DB_PASSWORD",
+    "SMARTCELL_TEST_DB": "smartcell_test_nexus_e1_REPLACE_WITH_UNIQUE_ID",
+    "SMARTCELL_DB_HOST": "127.0.0.1;port=13361",
+    "SMARTCELL_DB_USER": "REPLACE_WITH_ISOLATED_DB_USER",
+    "SMARTCELL_DB_PASS": "REPLACE_WITH_ISOLATED_DB_PASSWORD",
+    "SMARTCELL_NEXUS_TEST_FIXTURE": "isolated"
+  },
+  "fixtures": {
+    "repair_id": 0,
+    "delivered_repair_id": 0,
+    "client_id": 0,
+    "admin_user_id": 0,
+    "user_ids": {
+      "admin": 0,
+      "worker": 0,
+      "tecnico_vendedor": 0
+    }
+  }
+}

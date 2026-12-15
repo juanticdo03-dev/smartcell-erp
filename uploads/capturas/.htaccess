@@ -1,0 +1,23 @@
+# Fotos temporales enviadas desde el celular (QR de Reparaciones).
+# Nadie puede abrirlas directamente: la PC las recibe solo a través de api/captura_movil.php,
+# que verifica la sesión del usuario que generó el QR.
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+# Anula el permiso para imágenes de uploads/.htaccess
+<FilesMatch ".*">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

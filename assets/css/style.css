@@ -1,0 +1,2534 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --sc-bg: #f4f7fb;
+    --sc-panel: #ffffff;
+    --sc-sidebar: #0d1424;
+    --sc-sidebar-soft: #151f34;
+    --sc-border: #e7ebf3;
+    --sc-text: #172033;
+    --sc-muted: #718096;
+    --sc-primary: #4f46e5;
+    --sc-primary-2: #6d5dfc;
+    --sc-cyan: #38bdf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--sc-bg);
+    color: var(--sc-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.app-shell {
+    background:
+        radial-gradient(circle at 84% 8%, rgba(79, 70, 229, .06), transparent 23rem),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, .035), transparent 30rem),
+        var(--sc-bg);
+}
+
+.app-main {
+    min-width: 0;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .025) 1px, transparent 1px);
+    background-size: 34px 34px;
+}
+
+.app-sidebar {
+    width: 16rem;
+    background:
+        radial-gradient(circle at 15% 4%, rgba(99, 102, 241, .12), transparent 13rem),
+        linear-gradient(180deg, #0e1627 0%, #0b1220 100%);
+    border-right: 1px solid rgba(148, 163, 184, .09);
+}
+
+.sidebar-brand {
+    position: relative;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 500px;
+}
+
+.brand-mark-core {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff;
+    background:
+        linear-gradient(145deg, #796cff 0%, #4f46e5 48%, #2563eb 100%);
+    box-shadow:
+        0 10px 24px rgba(79, 70, 229, .34),
+        inset 0 1px 0 rgba(255,255,255,.35);
+    transform: rotate(-7deg) skewY(-2deg);
+    animation: brandFloat 5s ease-in-out infinite;
+}
+
+.brand-mark-core::after {
+    content: '';
+    position: absolute;
+    inset: 8px 3px 1px 9px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, .25);
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.brand-status {
+    width: 7px;
+    height: 7px;
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    border-radius: 999px;
+    background: #34d399;
+    border: 2px solid #111827;
+    box-shadow: 0 0 12px rgba(52, 211, 153, .8);
+}
+
+.nav-group-title {
+    display: block;
+    padding: 0 .75rem;
+    margin-bottom: .5rem;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 39px;
+    padding: .6rem .75rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #94a3b8;
+    transition:
+        background .18s ease,
+        color .18s ease,
+        border-color .18s ease,
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.045);
+    border-color: rgba(148,163,184,.08);
+    transform: translateX(2px);
+}
+
+.nav-link.is-active {
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(79,70,229,.24), rgba(59,130,246,.09));
+    border-color: rgba(99,102,241,.24);
+    box-shadow:
+        inset 3px 0 0 #818cf8,
+        0 8px 22px rgba(0,0,0,.08);
+}
+
+.nav-icon {
+    width: 16px;
+    height: 16px;
+    color: #64748b;
+    transition: color .18s ease;
+}
+
+.nav-link:hover .nav-icon,
+.nav-link.is-active .nav-icon {
+    color: #a5b4fc;
+}
+
+.sidebar-user {
+    background:
+        linear-gradient(145deg, rgba(30,41,59,.86), rgba(17,24,39,.88));
+    border: 1px solid rgba(148,163,184,.11);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.sidebar-avatar {
+    background:
+        linear-gradient(145deg, #635bff, #4338ca);
+    box-shadow: 0 7px 18px rgba(79,70,229,.3);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a {
+    transition-property:
+        color,
+        background-color,
+        border-color,
+        box-shadow,
+        transform,
+        opacity;
+    transition-duration: .18s;
+    transition-timing-function: ease;
+}
+
+button:not(:disabled):active {
+    transform: scale(.985);
+}
+
+/* Login */
+.login-stage {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(79,70,229,.24), transparent 26rem),
+        radial-gradient(circle at 88% 78%, rgba(14,165,233,.18), transparent 25rem),
+        #070b14;
+}
+
+.login-tech-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image:
+        linear-gradient(rgba(99,102,241,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,.13) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
+.login-shell {
+    background: rgba(11,18,32,.78);
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.48),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.login-visual {
+    background:
+        radial-gradient(circle at 30% 15%, rgba(99,102,241,.16), transparent 17rem),
+        linear-gradient(145deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+}
+
+.login-feature {
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.055);
+}
+
+.login-input {
+    background: rgba(15,23,42,.74);
+    border: 1px solid rgba(148,163,184,.14);
+    transition: .2s ease;
+}
+
+.login-input:focus {
+    background: rgba(15,23,42,.94);
+    border-color: rgba(129,140,248,.7);
+    box-shadow:
+        0 0 0 3px rgba(79,70,229,.1),
+        0 10px 30px rgba(15,23,42,.22);
+}
+
+.tech-orbit {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(129,140,248,.12);
+    border-radius: 50%;
+    animation: techOrbit 18s linear infinite;
+}
+
+.tech-orbit::before,
+.tech-orbit::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #818cf8;
+    box-shadow: 0 0 18px rgba(129,140,248,.9);
+}
+
+.tech-orbit::before {
+    top: 19px;
+    left: 48px;
+}
+
+.tech-orbit::after {
+    right: 10px;
+    bottom: 66px;
+    background: #38bdf8;
+    box-shadow: 0 0 18px rgba(56,189,248,.9);
+}
+
+@keyframes brandFloat {
+    0%, 100% {
+        transform: rotate(-7deg) skewY(-2deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-4deg) skewY(-2deg) translateY(-2px);
+    }
+}
+
+@keyframes techOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* =========================================================
+   SMARTCELL NEOTECH v1
+   Profesional + futurista
+   ========================================================= */
+
+.dashboard-neotech {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 18% 8%, rgba(37, 99, 235, .14), transparent 28rem),
+        radial-gradient(circle at 78% 22%, rgba(124, 58, 237, .12), transparent 32rem),
+        radial-gradient(circle at 56% 86%, rgba(6, 182, 212, .07), transparent 34rem),
+        linear-gradient(145deg, #08111f 0%, #0b1323 48%, #0b1220 100%);
+    color: #e5edf8;
+}
+
+.dashboard-neotech::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    opacity: .18;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, .08) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+}
+
+.dashboard-neotech::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 25% 35%, rgba(34, 211, 238, .05), transparent 20rem),
+        radial-gradient(circle at 72% 55%, rgba(129, 140, 248, .05), transparent 24rem);
+    animation: neoAmbient 12s ease-in-out infinite alternate;
+}
+
+.neo-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(110deg, rgba(15, 35, 63, .98), rgba(23, 32, 66, .96)),
+        #10192b;
+    border: 1px solid rgba(56, 189, 248, .28);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .04),
+        0 0 35px rgba(59, 130, 246, .08);
+}
+
+.neo-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, transparent, rgba(56,189,248,.05), transparent),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 48px,
+            rgba(56,189,248,.035) 49px,
+            transparent 50px
+        );
+    animation: neoScan 9s linear infinite;
+}
+
+.neo-hero::after {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -80px;
+    top: -120px;
+    border-radius: 50%;
+    background: rgba(79, 70, 229, .22);
+    filter: blur(70px);
+    animation: neoPulse 7s ease-in-out infinite alternate;
+}
+
+.neo-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.neo-eyebrow {
+    color: #67e8f9;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.neo-title {
+    color: #f8fafc;
+    text-shadow: 0 0 28px rgba(99, 102, 241, .18);
+}
+
+.neo-title-accent {
+    background: linear-gradient(90deg, #7dd3fc, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.neo-subtitle {
+    color: #94a3b8;
+}
+
+.neo-btn-primary {
+    background: linear-gradient(90deg, #0284c7, #4f46e5);
+    border: 1px solid rgba(125, 211, 252, .45);
+    color: white;
+    box-shadow:
+        0 8px 24px rgba(37, 99, 235, .25),
+        0 0 20px rgba(56, 189, 248, .12);
+}
+
+.neo-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, .34),
+        0 0 24px rgba(56, 189, 248, .2);
+}
+
+.neo-btn-secondary {
+    background: rgba(124, 58, 237, .15);
+    border: 1px solid rgba(167, 139, 250, .32);
+    color: #e9d5ff;
+    box-shadow: 0 0 18px rgba(124, 58, 237, .08);
+}
+
+.neo-btn-secondary:hover {
+    background: rgba(124, 58, 237, .22);
+    transform: translateY(-2px);
+}
+
+.neo-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(17, 31, 53, .96), rgba(12, 23, 41, .96));
+    border: 1px solid rgba(100, 116, 139, .22);
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, .19),
+        inset 0 1px 0 rgba(255, 255, 255, .025);
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.neo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(120deg, transparent 0%, rgba(255,255,255,.025) 36%, transparent 62%);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.neo-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, .32);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, .27),
+        0 0 24px rgba(56, 189, 248, .06);
+}
+
+.neo-card:hover::before {
+    opacity: 1;
+}
+
+.neo-card-label {
+    color: #94a3b8;
+}
+
+.neo-card-value {
+    color: #f8fafc;
+}
+
+.neo-card-muted {
+    color: #64748b;
+}
+
+.neo-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(37, 99, 235, .11);
+    border: 1px solid rgba(96, 165, 250, .22);
+    color: #7dd3fc;
+    box-shadow:
+        inset 0 0 18px rgba(59, 130, 246, .08),
+        0 0 16px rgba(59, 130, 246, .06);
+}
+
+.neo-icon-purple {
+    background: rgba(124, 58, 237, .12);
+    border-color: rgba(167, 139, 250, .24);
+    color: #c084fc;
+}
+
+.neo-icon-green {
+    background: rgba(16, 185, 129, .10);
+    border-color: rgba(52, 211, 153, .23);
+    color: #34d399;
+}
+
+.neo-icon-amber {
+    background: rgba(245, 158, 11, .10);
+    border-color: rgba(251, 191, 36, .23);
+    color: #fbbf24;
+}
+
+.neo-panel {
+    background:
+        linear-gradient(145deg, rgba(15, 28, 48, .97), rgba(10, 20, 36, .97));
+    border: 1px solid rgba(56, 189, 248, .18);
+    box-shadow:
+        0 18px 46px rgba(0,0,0,.24),
+        inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.neo-panel-title {
+    color: #f1f5f9;
+}
+
+.neo-panel-subtitle {
+    color: #64748b;
+}
+
+.neo-glow-line {
+    height: 1px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(34, 211, 238, .7),
+            rgba(129, 140, 248, .6),
+            transparent
+        );
+    box-shadow: 0 0 12px rgba(34, 211, 238, .18);
+}
+
+.neo-tech-chip {
+    border: 1px solid rgba(56, 189, 248, .17);
+    background: rgba(8, 22, 38, .65);
+    color: #7dd3fc;
+}
+
+.neo-orbit {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(56, 189, 248, .12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.neo-orbit::before,
+.neo-orbit::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+}
+
+.neo-orbit::before {
+    inset: 26px;
+    border: 1px dashed rgba(129, 140, 248, .14);
+    animation: neoSpin 18s linear infinite;
+}
+
+.neo-orbit::after {
+    width: 8px;
+    height: 8px;
+    top: 18px;
+    left: 62px;
+    background: #22d3ee;
+    box-shadow: 0 0 18px rgba(34, 211, 238, .9);
+    animation: neoPulse 2.8s ease-in-out infinite alternate;
+}
+
+/* Dashboard: sustituye blancos demasiado planos */
+.dashboard-neotech .bg-white {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 32, 54, .96),
+            rgba(11, 22, 39, .96)
+        ) !important;
+    border-color: rgba(100, 116, 139, .18) !important;
+    color: #e5edf8;
+}
+
+.dashboard-neotech .bg-slate-50,
+.dashboard-neotech .bg-slate-50\/60 {
+    background: rgba(15, 29, 49, .75) !important;
+}
+
+.dashboard-neotech .text-slate-900,
+.dashboard-neotech .text-slate-800,
+.dashboard-neotech .text-slate-700 {
+    color: #f1f5f9 !important;
+}
+
+.dashboard-neotech .text-slate-600,
+.dashboard-neotech .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+.dashboard-neotech .text-slate-400 {
+    color: #64748b !important;
+}
+
+.dashboard-neotech .border-slate-100,
+.dashboard-neotech .border-slate-200 {
+    border-color: rgba(100, 116, 139, .18) !important;
+}
+
+.dashboard-neotech canvas {
+    filter: saturate(1.12) brightness(1.08);
+}
+
+@keyframes neoAmbient {
+    from {
+        opacity: .65;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+@keyframes neoPulse {
+    from {
+        opacity: .45;
+    }
+
+    to {
+        opacity: .9;
+    }
+}
+
+@keyframes neoScan {
+    from {
+        transform: translateX(-3%);
+    }
+
+    to {
+        transform: translateX(3%);
+    }
+}
+
+@keyframes neoSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   SMARTCELL DASHBOARD V2
+   ========================================================= */
+
+.neo-hero-glow {
+    position: absolute;
+    width: 420px;
+    height: 280px;
+    right: -60px;
+    bottom: -120px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(37, 99, 235, .24),
+            rgba(124, 58, 237, .10) 45%,
+            transparent 72%
+        );
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+.neo-business-stack {
+    position: absolute;
+    right: 34px;
+    top: 24px;
+    bottom: 24px;
+    width: 360px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.neo-tech-device {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(125, 211, 252, .28);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 38, 67, .92),
+            rgba(15, 23, 42, .88)
+        );
+    color: #7dd3fc;
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.22),
+        inset 0 0 18px rgba(59,130,246,.07),
+        0 0 22px rgba(56,189,248,.07);
+    backdrop-filter: blur(8px);
+}
+
+.neo-tech-device svg {
+    width: 52%;
+    height: 52%;
+}
+
+.neo-device-phone {
+    width: 68px;
+    height: 92px;
+    border-radius: 18px;
+    left: 40px;
+    bottom: 24px;
+    transform: rotate(-9deg);
+    animation: neoDeviceFloat 5.5s ease-in-out infinite;
+}
+
+.neo-device-laptop {
+    width: 132px;
+    height: 92px;
+    border-radius: 18px;
+    left: 101px;
+    bottom: 31px;
+    color: #a5b4fc;
+    border-color: rgba(129,140,248,.34);
+    animation: neoDeviceFloat 6.5s ease-in-out infinite reverse;
+}
+
+.neo-device-tool {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    right: 40px;
+    bottom: 25px;
+    color: #fbbf24;
+    border-color: rgba(251,191,36,.26);
+    animation: neoDeviceFloat 5s ease-in-out infinite 1s;
+}
+
+.neo-device-robot {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    left: 153px;
+    top: 7px;
+    color: #c084fc;
+    border-color: rgba(192,132,252,.28);
+    animation: neoDeviceFloat 6s ease-in-out infinite .5s;
+}
+
+.neo-business-labels {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    width: 125px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.neo-business-labels span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.neo-business-labels svg {
+    width: 11px;
+    height: 11px;
+    color: #67e8f9;
+}
+
+.neo-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(52,211,153,.16);
+    background: rgba(16,185,129,.06);
+    color: #6ee7b7;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.neo-live-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52,211,153,.8);
+    animation: neoLivePulse 1.8s ease-in-out infinite;
+}
+
+.neo-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.neo-activity-item {
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 3px;
+    border-bottom: 1px solid rgba(100,116,139,.10);
+}
+
+.neo-activity-item:last-child {
+    border-bottom: 0;
+}
+
+.neo-activity-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: #7dd3fc;
+    background: rgba(37,99,235,.10);
+    border: 1px solid rgba(96,165,250,.18);
+}
+
+.neo-activity-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.neo-activity-icon.venta {
+    color: #34d399;
+    background: rgba(16,185,129,.09);
+    border-color: rgba(52,211,153,.18);
+}
+
+.neo-activity-icon.compra {
+    color: #fb7185;
+    background: rgba(244,63,94,.08);
+    border-color: rgba(251,113,133,.18);
+}
+
+.neo-activity-icon.reparacion {
+    color: #fbbf24;
+    background: rgba(245,158,11,.09);
+    border-color: rgba(251,191,36,.18);
+}
+
+.neo-activity-icon.cliente {
+    color: #c084fc;
+    background: rgba(124,58,237,.09);
+    border-color: rgba(192,132,252,.18);
+}
+
+.neo-activity-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.neo-activity-copy strong {
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.neo-activity-copy span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #64748b;
+    font-size: 9px;
+}
+
+.neo-activity-meta {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 9px;
+}
+
+.neo-activity-meta small {
+    color: #475569;
+}
+
+.neo-activity-amount {
+    color: #34d399;
+    font-size: 10px;
+}
+
+.neo-activity-status {
+    max-width: 95px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    color: #fbbf24;
+    background: rgba(245,158,11,.08);
+    border: 1px solid rgba(251,191,36,.14);
+    font-size: 8px;
+    text-transform: capitalize;
+}
+
+.neo-quick-action {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18,35,59,.88),
+            rgba(10,21,38,.88)
+        );
+    border: 1px solid rgba(96,165,250,.15);
+    color: #7dd3fc;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+}
+
+.neo-quick-action:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56,189,248,.34);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.16),
+        0 0 18px rgba(56,189,248,.05);
+}
+
+.neo-quick-action > svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+}
+
+.neo-quick-action div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.neo-quick-action strong {
+    color: #e2e8f0;
+    font-size: 10px;
+}
+
+.neo-quick-action span {
+    color: #64748b;
+    font-size: 8px;
+}
+
+.neo-quick-green {
+    color: #34d399;
+    border-color: rgba(52,211,153,.14);
+}
+
+.neo-quick-amber {
+    color: #fbbf24;
+    border-color: rgba(251,191,36,.14);
+}
+
+.neo-quick-purple {
+    color: #c084fc;
+    border-color: rgba(192,132,252,.14);
+}
+
+@keyframes neoDeviceFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes neoLivePulse {
+    0%, 100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   SMARTCELL ADMIN READABILITY v1
+   Módulos internos + tipografía profesional
+   ========================================================= */
+
+/* ---------- Tipografía ---------- */
+
+body {
+    font-family:
+        "Plus Jakarta Sans",
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+}
+
+.app-main h1,
+.app-main h2,
+.app-main h3 {
+    color: #f8fafc;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.app-main h1 {
+    font-size: clamp(1.45rem, 1.8vw, 2rem);
+}
+
+.app-main h2 {
+    font-size: 1.15rem;
+}
+
+.app-main h3 {
+    font-size: 1rem;
+}
+
+.app-main p {
+    line-height: 1.55;
+}
+
+.nav-link {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.nav-group-title {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+
+/* ---------- Fondo módulos administrativos ---------- */
+
+body:not(.dashboard-neotech) .app-main {
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 82% 6%,
+            rgba(79, 70, 229, .09),
+            transparent 25rem
+        ),
+        radial-gradient(
+            circle at 18% 85%,
+            rgba(6, 182, 212, .045),
+            transparent 30rem
+        ),
+        linear-gradient(
+            145deg,
+            #091321 0%,
+            #0b1423 52%,
+            #09111e 100%
+        );
+
+    color: #dbe7f5;
+}
+
+
+/* Grid tecnológico extremadamente sutil */
+
+body:not(.dashboard-neotech) .app-main::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 0 16rem;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(56, 189, 248, .018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(56, 189, 248, .018) 1px,
+            transparent 1px
+        );
+
+    background-size: 46px 46px;
+}
+
+
+/* Mantener contenido sobre el fondo */
+
+body:not(.dashboard-neotech) .app-main > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ---------- Paneles blancos -> panel profesional ---------- */
+
+body:not(.dashboard-neotech) .app-main .bg-white {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 31, 52, .97),
+            rgba(11, 22, 39, .97)
+        ) !important;
+
+    border-color: rgba(100, 116, 139, .20) !important;
+
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, .18),
+        inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+
+    color: #e5edf8;
+}
+
+
+/* Paneles claros secundarios */
+
+body:not(.dashboard-neotech) .app-main .bg-slate-50,
+body:not(.dashboard-neotech) .app-main .bg-slate-50\/60,
+body:not(.dashboard-neotech) .app-main .bg-slate-100 {
+    background: rgba(13, 26, 45, .78) !important;
+}
+
+
+/* ---------- Colores de texto ---------- */
+
+body:not(.dashboard-neotech) .app-main .text-slate-950,
+body:not(.dashboard-neotech) .app-main .text-slate-900,
+body:not(.dashboard-neotech) .app-main .text-slate-800,
+body:not(.dashboard-neotech) .app-main .text-slate-700 {
+    color: #f1f5f9 !important;
+}
+
+body:not(.dashboard-neotech) .app-main .text-slate-600,
+body:not(.dashboard-neotech) .app-main .text-slate-500 {
+    color: #a6b4c8 !important;
+}
+
+body:not(.dashboard-neotech) .app-main .text-slate-400 {
+    color: #72839b !important;
+}
+
+
+/* ---------- Bordes ---------- */
+
+body:not(.dashboard-neotech) .app-main .border-slate-100,
+body:not(.dashboard-neotech) .app-main .border-slate-200,
+body:not(.dashboard-neotech) .app-main .border-slate-300 {
+    border-color: rgba(100, 116, 139, .22) !important;
+}
+
+
+/* ---------- Encabezado visual de página ---------- */
+
+body:not(.dashboard-neotech) .app-main > div:first-child h1,
+body:not(.dashboard-neotech) .app-main > div:first-child h2 {
+    text-shadow:
+        0 0 24px rgba(99, 102, 241, .10);
+}
+
+
+/* ---------- Formularios ---------- */
+
+body:not(.dashboard-neotech) .app-main input,
+body:not(.dashboard-neotech) .app-main select,
+body:not(.dashboard-neotech) .app-main textarea {
+    background:
+        rgba(8, 20, 35, .82) !important;
+
+    border-color:
+        rgba(100, 116, 139, .30) !important;
+
+    color:
+        #e8eef8 !important;
+
+    font-size:
+        12px !important;
+
+    font-weight:
+        500;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.018);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+body:not(.dashboard-neotech) .app-main input:focus,
+body:not(.dashboard-neotech) .app-main select:focus,
+body:not(.dashboard-neotech) .app-main textarea:focus {
+    background:
+        rgba(10, 24, 42, .96) !important;
+
+    border-color:
+        rgba(96, 165, 250, .72) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, .08),
+        0 0 18px rgba(56, 189, 248, .035) !important;
+}
+
+
+body:not(.dashboard-neotech) .app-main input::placeholder,
+body:not(.dashboard-neotech) .app-main textarea::placeholder {
+    color:
+        #56677e !important;
+
+    opacity:
+        1;
+}
+
+
+/* Labels más legibles */
+
+body:not(.dashboard-neotech) .app-main label {
+    color: #aebcd0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .005em;
+}
+
+
+/* ---------- Tablas ---------- */
+
+body:not(.dashboard-neotech) .app-main table {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+body:not(.dashboard-neotech) .app-main thead {
+    background:
+        rgba(8, 19, 34, .65);
+}
+
+body:not(.dashboard-neotech) .app-main thead th {
+    color: #8292aa !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body:not(.dashboard-neotech) .app-main tbody td {
+    color: #cbd5e1;
+    font-weight: 500;
+    border-color: rgba(100,116,139,.11) !important;
+}
+
+body:not(.dashboard-neotech) .app-main tbody tr {
+    transition:
+        background .16s ease,
+        transform .16s ease;
+}
+
+body:not(.dashboard-neotech) .app-main tbody tr:hover {
+    background:
+        rgba(56, 189, 248, .035);
+}
+
+
+/* Texto importante de tabla */
+
+body:not(.dashboard-neotech) .app-main tbody td.font-bold,
+body:not(.dashboard-neotech) .app-main tbody td.font-semibold {
+    color: #f1f5f9;
+}
+
+
+/* ---------- Tarjetas de indicadores ---------- */
+
+body:not(.dashboard-neotech) .app-main .rounded-2xl {
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .18s ease;
+}
+
+body:not(.dashboard-neotech) .app-main .rounded-2xl:hover {
+    border-color:
+        rgba(56, 189, 248, .24) !important;
+}
+
+
+/* Números grandes */
+
+body:not(.dashboard-neotech) .app-main .text-2xl,
+body:not(.dashboard-neotech) .app-main .text-3xl {
+    font-weight: 800 !important;
+    letter-spacing: -.045em;
+}
+
+
+/* ---------- Botones ---------- */
+
+body:not(.dashboard-neotech) .app-main button,
+body:not(.dashboard-neotech) .app-main a[class*="bg-"] {
+    font-size: 11px;
+    font-weight: 700;
+
+    transition:
+        transform .17s ease,
+        box-shadow .17s ease,
+        background .17s ease,
+        border-color .17s ease;
+}
+
+body:not(.dashboard-neotech) .app-main button:hover,
+body:not(.dashboard-neotech) .app-main a[class*="bg-"]:hover {
+    transform: translateY(-1px);
+}
+
+
+/* Botón indigo principal */
+
+body:not(.dashboard-neotech) .app-main .bg-indigo-600,
+body:not(.dashboard-neotech) .app-main .bg-indigo-500 {
+    background:
+        linear-gradient(
+            90deg,
+            #4f46e5,
+            #6366f1
+        ) !important;
+
+    border:
+        1px solid rgba(165, 180, 252, .26);
+
+    box-shadow:
+        0 6px 20px rgba(79, 70, 229, .18);
+}
+
+
+/* Botones blancos secundarios */
+
+body:not(.dashboard-neotech) .app-main button.bg-white,
+body:not(.dashboard-neotech) .app-main a.bg-white {
+    color: #dbeafe !important;
+
+    background:
+        rgba(15, 31, 52, .90) !important;
+
+    border:
+        1px solid rgba(96, 165, 250, .18) !important;
+}
+
+
+/* ---------- Modales ---------- */
+
+body:not(.dashboard-neotech) .app-main [class*="fixed"][class*="inset-0"] .bg-white {
+    background:
+        linear-gradient(
+            145deg,
+            #111f34,
+            #0b1728
+        ) !important;
+
+    border:
+        1px solid rgba(96,165,250,.20) !important;
+
+    box-shadow:
+        0 28px 80px rgba(0,0,0,.48),
+        0 0 30px rgba(59,130,246,.06) !important;
+}
+
+
+/* ---------- Scroll ---------- */
+
+body:not(.dashboard-neotech) .app-main::-webkit-scrollbar-thumb {
+    background:
+        #334155;
+}
+
+
+/* ---------- Mejorar densidad administrativa ---------- */
+
+@media (min-width: 1280px) {
+
+    body:not(.dashboard-neotech) .app-main {
+        padding-left: 2.2rem;
+        padding-right: 2.2rem;
+    }
+}
+
+/* =========================================================
+   SMARTCELL BUTTON SYSTEM v1
+   ========================================================= */
+
+:root {
+    --sc-btn-text: #eaf2ff;
+    --sc-btn-muted: #aebcd0;
+    --sc-btn-border: rgba(96, 165, 250, 0.20);
+    --sc-btn-bg: rgba(13, 26, 44, 0.92);
+    --sc-btn-bg-soft: rgba(17, 34, 58, 0.86);
+    --sc-btn-shadow: 0 10px 24px rgba(2, 6, 23, 0.28);
+    --sc-btn-radius: 10px;
+}
+
+/* Base */
+
+body .app-main button,
+body .app-main a.inline-flex,
+body .app-main a[class*="bg-"],
+body .app-main a[class*="border"],
+body .app-main td button,
+body .app-main td a {
+    border-radius: var(--sc-btn-radius);
+    font-weight: 700;
+    letter-spacing: .005em;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease,
+        opacity .18s ease;
+}
+
+
+/* Hover general */
+
+body .app-main button:not(:disabled):hover,
+body .app-main td a:hover,
+body .app-main td button:not(:disabled):hover,
+body .app-main a.inline-flex:hover {
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   BOTON PRINCIPAL
+   Nuevo producto / Nueva venta / Crear usuario / etc.
+   ========================================================= */
+
+body .app-main .bg-indigo-600,
+body .app-main .bg-indigo-500 {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb 0%,
+            #4f46e5 52%,
+            #6d28d9 100%
+        ) !important;
+
+    border:
+        1px solid rgba(165, 180, 252, .34) !important;
+
+    box-shadow:
+        0 9px 24px rgba(79, 70, 229, .27),
+        0 0 17px rgba(56, 189, 248, .08);
+}
+
+
+body .app-main .bg-indigo-600:hover,
+body .app-main .bg-indigo-500:hover {
+    border-color:
+        rgba(191, 219, 254, .52) !important;
+
+    box-shadow:
+        0 13px 29px rgba(79, 70, 229, .34),
+        0 0 22px rgba(56, 189, 248, .13);
+}
+
+
+/* =========================================================
+   SECUNDARIO
+   Exportar / Cancelar / acciones neutrales
+   ========================================================= */
+
+body .app-main button.bg-white,
+body .app-main a.bg-white {
+    color: #dbeafe !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(18, 35, 59, .96),
+            rgba(10, 22, 39, .96)
+        ) !important;
+
+    border:
+        1px solid rgba(96, 165, 250, .22) !important;
+
+    box-shadow:
+        0 7px 18px rgba(2, 6, 23, .22),
+        inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+
+body .app-main button.bg-white:hover,
+body .app-main a.bg-white:hover {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(22, 44, 72, .98),
+            rgba(12, 27, 47, .98)
+        ) !important;
+
+    border-color:
+        rgba(96, 165, 250, .38) !important;
+}
+
+
+/* =========================================================
+   BOTONES DE TABLAS
+   ========================================================= */
+
+body .app-main td a,
+body .app-main td button {
+    min-height: 28px;
+
+    padding:
+        .38rem
+        .68rem;
+
+    font-size:
+        10px !important;
+
+    line-height:
+        1;
+
+    box-shadow:
+        0 6px 14px rgba(2, 6, 23, .15);
+}
+
+
+/* =========================================================
+   VER
+   ========================================================= */
+
+body .app-main td a[class*="slate"],
+body .app-main td button[class*="slate"] {
+    color:
+        #cbdcf3 !important;
+
+    background:
+        rgba(15, 30, 50, .82) !important;
+
+    border:
+        1px solid rgba(96, 165, 250, .18) !important;
+}
+
+
+body .app-main td a[class*="slate"]:hover,
+body .app-main td button[class*="slate"]:hover {
+    color:
+        #ffffff !important;
+
+    background:
+        rgba(21, 45, 75, .95) !important;
+
+    border-color:
+        rgba(56, 189, 248, .38) !important;
+
+    box-shadow:
+        0 0 14px rgba(56, 189, 248, .08);
+}
+
+
+/* =========================================================
+   EDITAR
+   ========================================================= */
+
+body .app-main td a[class*="indigo"],
+body .app-main td button[class*="indigo"] {
+    color:
+        #ddd6fe !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(79, 70, 229, .24),
+            rgba(55, 48, 163, .16)
+        ) !important;
+
+    border:
+        1px solid rgba(129, 140, 248, .34) !important;
+
+    box-shadow:
+        0 7px 16px rgba(79, 70, 229, .10);
+}
+
+
+body .app-main td a[class*="indigo"]:hover,
+body .app-main td button[class*="indigo"]:hover {
+    color:
+        #ffffff !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(79, 70, 229, .38),
+            rgba(67, 56, 202, .25)
+        ) !important;
+
+    border-color:
+        rgba(165, 180, 252, .55) !important;
+
+    box-shadow:
+        0 0 17px rgba(99, 102, 241, .14);
+}
+
+
+/* =========================================================
+   ELIMINAR
+   ========================================================= */
+
+body .app-main td a[class*="rose"],
+body .app-main td button[class*="rose"],
+body .app-main td a[class*="red"],
+body .app-main td button[class*="red"] {
+    color:
+        #fecdd3 !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(127, 29, 29, .25),
+            rgba(69, 10, 10, .16)
+        ) !important;
+
+    border:
+        1px solid rgba(251, 113, 133, .31) !important;
+
+    box-shadow:
+        0 7px 16px rgba(190, 24, 93, .08);
+}
+
+
+body .app-main td a[class*="rose"]:hover,
+body .app-main td button[class*="rose"]:hover,
+body .app-main td a[class*="red"]:hover,
+body .app-main td button[class*="red"]:hover {
+    color:
+        #ffffff !important;
+
+    background:
+        rgba(159, 18, 57, .33) !important;
+
+    border-color:
+        rgba(251, 113, 133, .55) !important;
+
+    box-shadow:
+        0 0 16px rgba(244, 63, 94, .12);
+}
+
+
+/* =========================================================
+   EXITO / ACTIVAR
+   ========================================================= */
+
+body .app-main td a[class*="emerald"],
+body .app-main td button[class*="emerald"],
+body .app-main td a[class*="green"],
+body .app-main td button[class*="green"] {
+    color:
+        #bbf7d0 !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(22, 101, 52, .23),
+            rgba(6, 78, 59, .15)
+        ) !important;
+
+    border:
+        1px solid rgba(74, 222, 128, .29) !important;
+}
+
+
+/* =========================================================
+   ADVERTENCIA
+   PAUSAR / CONTRASEÑA
+   ========================================================= */
+
+body .app-main td a[class*="amber"],
+body .app-main td button[class*="amber"],
+body .app-main td a[class*="yellow"],
+body .app-main td button[class*="yellow"],
+body .app-main td a[class*="orange"],
+body .app-main td button[class*="orange"] {
+    color:
+        #fde68a !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(146, 64, 14, .23),
+            rgba(120, 53, 15, .14)
+        ) !important;
+
+    border:
+        1px solid rgba(251, 191, 36, .31) !important;
+}
+
+
+/* =========================================================
+   FORMULARIOS
+   ========================================================= */
+
+body .app-main form button[type="submit"] {
+    min-height:
+        40px;
+
+    padding:
+        .65rem 1.15rem;
+
+    font-weight:
+        800;
+}
+
+
+/* =========================================================
+   SWEETALERT
+   ========================================================= */
+
+.swal2-container {
+    z-index: 99999 !important;
+}
+
+.swal2-popup {
+    background:
+        linear-gradient(
+            145deg,
+            #111f34,
+            #0a1627
+        ) !important;
+
+    color:
+        #e5edf8 !important;
+
+    border:
+        1px solid rgba(96,165,250,.20) !important;
+
+    box-shadow:
+        0 32px 90px rgba(0,0,0,.55),
+        0 0 32px rgba(59,130,246,.06) !important;
+
+    border-radius:
+        18px !important;
+}
+
+
+.swal2-title {
+    color:
+        #f8fafc !important;
+
+    font-weight:
+        800 !important;
+}
+
+
+.swal2-html-container {
+    color:
+        #aebcd0 !important;
+}
+
+
+.swal2-confirm {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        ) !important;
+
+    border-radius:
+        10px !important;
+
+    box-shadow:
+        0 8px 22px rgba(79,70,229,.28) !important;
+}
+
+
+.swal2-cancel {
+    background:
+        #1e293b !important;
+
+    color:
+        #dbeafe !important;
+
+    border:
+        1px solid rgba(148,163,184,.20) !important;
+
+    border-radius:
+        10px !important;
+}
+
+
+/* =========================================================
+   ESTADOS DISABLED
+   ========================================================= */
+
+body .app-main button:disabled {
+    opacity:
+        .48;
+
+    cursor:
+        not-allowed;
+
+    transform:
+        none !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+/* Checkbox */
+
+body .app-main input[type="checkbox"] {
+    accent-color:
+        #4f46e5;
+}
+
+/* SMARTCELL BUTTON SYSTEM v2 START */
+
+/* =======================================================
+   BOTONES UNIFICADOS / TEMA OSCURO PROFESIONAL
+======================================================= */
+
+.app-main button,
+.app-main a[class*="px-"][class*="py-"],
+.app-main .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .42rem;
+    min-height: 34px;
+    padding: .55rem .95rem;
+    border-radius: 12px !important;
+    border: 1px solid rgba(148, 163, 184, .18) !important;
+    background: rgba(11, 24, 42, .88) !important;
+    color: #e6eefb !important;
+    text-decoration: none !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: .01em;
+    box-shadow:
+        0 8px 22px rgba(2, 8, 23, .24),
+        inset 0 1px 0 rgba(255,255,255,.02);
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease,
+        border-color .16s ease,
+        background .16s ease,
+        color .16s ease;
+}
+
+.app-main button:hover,
+.app-main a[class*="px-"][class*="py-"]:hover,
+.app-main .btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(96, 165, 250, .32) !important;
+    box-shadow:
+        0 12px 28px rgba(2, 8, 23, .34),
+        0 0 0 1px rgba(59, 130, 246, .08);
+}
+
+.app-main button:focus-visible,
+.app-main a[class*="px-"][class*="py-"]:focus-visible,
+.app-main .btn:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 3px rgba(59,130,246,.16),
+        0 10px 26px rgba(2,8,23,.30);
+}
+
+/* =======================================================
+   BOTONES PRINCIPALES (Nuevo / Crear / Registrar)
+======================================================= */
+
+.app-main button[class*="bg-indigo"],
+.app-main a[class*="bg-indigo"],
+.app-main button[class*="bg-violet"],
+.app-main a[class*="bg-violet"],
+.app-main button[class*="bg-purple"],
+.app-main a[class*="bg-purple"],
+.app-main button[class*="from-indigo"],
+.app-main a[class*="from-indigo"],
+.app-main button[class*="from-violet"],
+.app-main a[class*="from-violet"] {
+    background:
+        linear-gradient(135deg, #5b5cf6 0%, #7c4dff 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(167, 139, 250, .42) !important;
+    box-shadow:
+        0 10px 26px rgba(91, 92, 246, .28),
+        0 0 18px rgba(124, 77, 255, .10) !important;
+}
+
+.app-main button[class*="bg-indigo"]:hover,
+.app-main a[class*="bg-indigo"]:hover,
+.app-main button[class*="bg-violet"]:hover,
+.app-main a[class*="bg-violet"]:hover,
+.app-main button[class*="bg-purple"]:hover,
+.app-main a[class*="bg-purple"]:hover,
+.app-main button[class*="from-indigo"]:hover,
+.app-main a[class*="from-indigo"]:hover,
+.app-main button[class*="from-violet"]:hover,
+.app-main a[class*="from-violet"]:hover {
+    border-color: rgba(196, 181, 253, .58) !important;
+    box-shadow:
+        0 14px 34px rgba(91, 92, 246, .34),
+        0 0 24px rgba(124, 77, 255, .14) !important;
+}
+
+/* =======================================================
+   BOTONES SECUNDARIOS / OSCUROS (Exportar / Ver / Limpiar)
+======================================================= */
+
+.app-main button.bg-white,
+.app-main a.bg-white,
+.app-main button[class*="text-slate"],
+.app-main a[class*="text-slate"],
+.app-main button[class*="text-gray"],
+.app-main a[class*="text-gray"],
+.app-main button[class*="text-zinc"],
+.app-main a[class*="text-zinc"],
+.app-main button[class*="border-slate"],
+.app-main a[class*="border-slate"],
+.app-main button[class*="border-gray"],
+.app-main a[class*="border-gray"],
+.app-main button[class*="border-zinc"],
+.app-main a[class*="border-zinc"] {
+    background:
+        linear-gradient(180deg, rgba(15, 28, 48, .94), rgba(9, 18, 33, .94)) !important;
+    color: #dbeafe !important;
+    border-color: rgba(96, 165, 250, .22) !important;
+    box-shadow:
+        0 8px 24px rgba(2,8,23,.24),
+        inset 0 1px 0 rgba(255,255,255,.02) !important;
+}
+
+.app-main button.bg-white:hover,
+.app-main a.bg-white:hover,
+.app-main button[class*="text-slate"]:hover,
+.app-main a[class*="text-slate"]:hover,
+.app-main button[class*="text-gray"]:hover,
+.app-main a[class*="text-gray"]:hover,
+.app-main button[class*="text-zinc"]:hover,
+.app-main a[class*="text-zinc"]:hover,
+.app-main button[class*="border-slate"]:hover,
+.app-main a[class*="border-slate"]:hover,
+.app-main button[class*="border-gray"]:hover,
+.app-main a[class*="border-gray"]:hover,
+.app-main button[class*="border-zinc"]:hover,
+.app-main a[class*="border-zinc"]:hover {
+    color: #f8fbff !important;
+    border-color: rgba(125, 211, 252, .38) !important;
+}
+
+/* =======================================================
+   BOTONES INFO / EDITAR
+======================================================= */
+
+.app-main button[class*="text-indigo"],
+.app-main a[class*="text-indigo"],
+.app-main button[class*="text-blue"],
+.app-main a[class*="text-blue"],
+.app-main button[class*="border-indigo"],
+.app-main a[class*="border-indigo"],
+.app-main button[class*="border-blue"],
+.app-main a[class*="border-blue"] {
+    background:
+        linear-gradient(180deg, rgba(67, 56, 202, .22), rgba(30, 41, 59, .88)) !important;
+    color: #dbeafe !important;
+    border-color: rgba(129, 140, 248, .38) !important;
+    box-shadow:
+        0 8px 20px rgba(67,56,202,.18),
+        0 0 14px rgba(99,102,241,.05) !important;
+}
+
+.app-main button[class*="text-indigo"]:hover,
+.app-main a[class*="text-indigo"]:hover,
+.app-main button[class*="text-blue"]:hover,
+.app-main a[class*="text-blue"]:hover,
+.app-main button[class*="border-indigo"]:hover,
+.app-main a[class*="border-indigo"]:hover,
+.app-main button[class*="border-blue"]:hover,
+.app-main a[class*="border-blue"]:hover {
+    border-color: rgba(165, 180, 252, .55) !important;
+    box-shadow:
+        0 10px 26px rgba(79,70,229,.24),
+        0 0 18px rgba(99,102,241,.08) !important;
+}
+
+/* =======================================================
+   BOTONES PELIGRO / ELIMINAR
+======================================================= */
+
+.app-main button[class*="text-red"],
+.app-main a[class*="text-red"],
+.app-main button[class*="text-rose"],
+.app-main a[class*="text-rose"],
+.app-main button[class*="border-red"],
+.app-main a[class*="border-red"],
+.app-main button[class*="border-rose"],
+.app-main a[class*="border-rose"],
+.app-main button[class*="bg-red"],
+.app-main a[class*="bg-red"],
+.app-main button[class*="bg-rose"],
+.app-main a[class*="bg-rose"] {
+    background:
+        linear-gradient(180deg, rgba(127, 29, 29, .26), rgba(34, 14, 20, .88)) !important;
+    color: #fecaca !important;
+    border-color: rgba(248, 113, 113, .38) !important;
+    box-shadow:
+        0 8px 22px rgba(127,29,29,.20),
+        0 0 12px rgba(248,113,113,.05) !important;
+}
+
+.app-main button[class*="text-red"]:hover,
+.app-main a[class*="text-red"]:hover,
+.app-main button[class*="text-rose"]:hover,
+.app-main a[class*="text-rose"]:hover,
+.app-main button[class*="border-red"]:hover,
+.app-main a[class*="border-red"]:hover,
+.app-main button[class*="border-rose"]:hover,
+.app-main a[class*="border-rose"]:hover,
+.app-main button[class*="bg-red"]:hover,
+.app-main a[class*="bg-red"]:hover,
+.app-main button[class*="bg-rose"]:hover,
+.app-main a[class*="bg-rose"]:hover {
+    color: #ffe4e6 !important;
+    border-color: rgba(252, 165, 165, .60) !important;
+}
+
+/* =======================================================
+   BOTONES WARNING / CONTRASEÑA / ALERTA
+======================================================= */
+
+.app-main button[class*="text-amber"],
+.app-main a[class*="text-amber"],
+.app-main button[class*="text-yellow"],
+.app-main a[class*="text-yellow"],
+.app-main button[class*="text-orange"],
+.app-main a[class*="text-orange"],
+.app-main button[class*="border-amber"],
+.app-main a[class*="border-amber"],
+.app-main button[class*="border-yellow"],
+.app-main a[class*="border-yellow"],
+.app-main button[class*="border-orange"],
+.app-main a[class*="border-orange"] {
+    background:
+        linear-gradient(180deg, rgba(146, 64, 14, .26), rgba(41, 24, 8, .90)) !important;
+    color: #fde68a !important;
+    border-color: rgba(245, 158, 11, .42) !important;
+    box-shadow:
+        0 8px 20px rgba(180,83,9,.16),
+        0 0 12px rgba(245,158,11,.05) !important;
+}
+
+.app-main button[class*="text-amber"]:hover,
+.app-main a[class*="text-amber"]:hover,
+.app-main button[class*="text-yellow"]:hover,
+.app-main a[class*="text-yellow"]:hover,
+.app-main button[class*="text-orange"]:hover,
+.app-main a[class*="text-orange"]:hover,
+.app-main button[class*="border-amber"]:hover,
+.app-main a[class*="border-amber"]:hover,
+.app-main button[class*="border-yellow"]:hover,
+.app-main a[class*="border-yellow"]:hover,
+.app-main button[class*="border-orange"]:hover,
+.app-main a[class*="border-orange"]:hover {
+    color: #fff3c4 !important;
+    border-color: rgba(251, 191, 36, .60) !important;
+}
+
+/* =======================================================
+   FILAS DE ACCIONES (TABLAS)
+======================================================= */
+
+.app-main th:last-child,
+.app-main td:last-child {
+    text-align: right;
+}
+
+.app-main td:last-child > div,
+.app-main td:last-child > .flex,
+.app-main td:last-child > .inline-flex {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .45rem;
+    flex-wrap: wrap;
+}
+
+.app-main td:last-child button,
+.app-main td:last-child a {
+    min-width: 0;
+    white-space: nowrap;
+}
+
+/* Botones pequeños de acciones */
+.app-main td:last-child button,
+.app-main td:last-child a[class*="px-"] {
+    min-height: 30px;
+    padding: .48rem .72rem;
+    font-size: 10.5px !important;
+    border-radius: 10px !important;
+}
+
+/* Icon-only buttons */
+.app-main td:last-child button[class*="px-2"],
+.app-main td:last-child a[class*="px-2"] {
+    min-width: 32px;
+    padding: .48rem .58rem !important;
+}
+
+/* =======================================================
+   GRUPOS DE BOTONES ARRIBA (Exportar / Nuevo...)
+======================================================= */
+
+.app-main .flex.gap-2 > button,
+.app-main .flex.gap-2 > a,
+.app-main .flex.gap-3 > button,
+.app-main .flex.gap-3 > a {
+    align-self: center;
+}
+
+/* SMARTCELL BUTTON SYSTEM v2 END */
+
+
+/* =========================================================
+   SMARTCELL MODAL RECOVERY v1
+   Recupera ventanas emergentes afectadas por el tema oscuro
+   ========================================================= */
+
+/*
+   Los formularios modales usan:
+   fixed + inset-0 + hidden + flex
+
+   Estas reglas SOLO corrigen overlays completos.
+   No afectan tarjetas, iconos ni botones normales.
+*/
+
+.app-main .fixed.inset-0 {
+    position: fixed !important;
+
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+
+    z-index: 1040 !important; /* FIX: antes 9999, ahora 1040 para no tapar SweetAlert */
+
+    overflow-y: auto !important;
+
+    padding: 16px !important;
+}
+
+
+/* Cuando un modal tiene hidden, DEBE desaparecer */
+
+.app-main .fixed.inset-0.hidden {
+    display: none !important;
+}
+
+
+/*
+   Cuando JavaScript retira hidden
+   y el modal tiene la utilidad flex,
+   vuelve a mostrarse como overlay.
+*/
+
+.app-main .fixed.inset-0.flex:not(.hidden) {
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+/*
+   Evita que formularios grandes se salgan de la pantalla.
+*/
+
+.app-main .fixed.inset-0.flex:not(.hidden) > div {
+    max-height: calc(100vh - 32px);
+
+    overflow-y: auto;
+}
+
+
+/*
+   En pantallas pequeñas se empieza desde arriba
+   para permitir bajar cómodamente.
+*/
+
+@media (max-height: 750px) {
+
+    .app-main .fixed.inset-0.flex:not(.hidden) {
+        align-items: flex-start !important;
+    }
+
+}
+
+
+/* =========================================================
+   SMARTCELL DARK SELECTS v1
+   Desplegables oscuros y legibles
+   ========================================================= */
+
+.app-main select,
+.swal2-select {
+    color-scheme: dark !important;
+
+    background-color: #0d192b !important;
+    color: #e8eef8 !important;
+
+    border-color: rgba(99, 122, 166, 0.35) !important;
+}
+
+
+/* Opciones del desplegable */
+
+.app-main select option,
+.app-main select optgroup,
+.swal2-select option {
+    background-color: #0d192b !important;
+    color: #e8eef8 !important;
+}
+
+
+/* Opción seleccionada */
+
+.app-main select option:checked,
+.swal2-select option:checked {
+    background-color: #3148b7 !important;
+    color: #ffffff !important;
+}
+
+
+/* Opciones deshabilitadas */
+
+.app-main select option:disabled,
+.swal2-select option:disabled {
+    color: #64748b !important;
+}
+
+
+/* Mejor contraste al enfocar */
+
+.app-main select:focus,
+.swal2-select:focus {
+    border-color: rgba(99, 102, 241, 0.85) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.12) !important;
+
+    outline: none !important;
+}
+
+
+/* =========================================================
+   SMARTCELL CATEGORY CARDS v1
+   ========================================================= */
+
+.smartcell-category-nav {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+.smartcell-category-card {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 14px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid
+        rgba(74, 104, 154, 0.28);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 32, 54, 0.92),
+            rgba(12, 25, 44, 0.96)
+        );
+
+    color: #dbe7f7;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+.smartcell-category-card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(99, 102, 241, 0.65);
+
+    box-shadow:
+        0 10px 28px
+        rgba(0, 0, 0, 0.22);
+}
+
+
+.smartcell-category-card.active {
+    border-color:
+        rgba(99, 102, 241, 0.9);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(49, 46, 129, 0.48),
+            rgba(18, 31, 55, 0.97)
+        );
+
+    box-shadow:
+        0 0 0 1px
+        rgba(99, 102, 241, 0.15),
+        0 10px 30px
+        rgba(79, 70, 229, 0.18);
+}
+
+
+.smartcell-category-icon {
+    width: 40px;
+    height: 40px;
+
+    flex: 0 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        rgba(99, 102, 241, 0.10);
+
+    border:
+        1px solid
+        rgba(99, 102, 241, 0.22);
+
+    font-size: 20px;
+}
+
+
+.smartcell-category-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+
+.smartcell-category-info strong {
+    color: #f1f5f9;
+
+    font-size: 12px;
+
+    line-height: 1.2;
+}
+
+
+.smartcell-category-info small {
+    color: #8190a8;
+
+    font-size: 9px;
+
+    line-height: 1.2;
+}
+
+
+.smartcell-category-card.active
+.smartcell-category-info small {
+    color: #a5b4fc;
+}
+
+
+@media (max-width: 1200px) {
+
+    .smartcell-category-nav {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .smartcell-category-nav {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =======================================================
+   BOTÓN DE CERRAR VENTANAS (×)
+   Los estilos globales de botones fuerzan font-size: 11px,
+   por eso la "×" de texto se veía muy pequeña. Este botón usa
+   un ícono SVG y un tamaño fijo, con más especificidad.
+======================================================= */
+
+.app-main button.sc-btn-cerrar,
+button.sc-btn-cerrar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(148, 163, 184, .45) !important;
+    background: rgba(148, 163, 184, .14) !important;
+    color: #f1f5f9 !important;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.app-main button.sc-btn-cerrar svg,
+button.sc-btn-cerrar svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.app-main button.sc-btn-cerrar:hover,
+button.sc-btn-cerrar:hover {
+    background: rgba(244, 63, 94, .20) !important;
+    border-color: rgba(244, 63, 94, .70) !important;
+    color: #fecdd3 !important;
+    transform: none !important;
+}
+
+.app-main button.sc-btn-cerrar:focus-visible,
+button.sc-btn-cerrar:focus-visible {
+    outline: 2px solid #60a5fa !important;
+    outline-offset: 2px;
+}
+/* La barra de notificaciones debe quedar por encima del contenido de la página */
+body:not(.dashboard-neotech) .app-main > #scNotifWrapper {
+    z-index: 1030 !important;
+}

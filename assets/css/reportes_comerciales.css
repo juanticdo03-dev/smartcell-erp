@@ -1,0 +1,96 @@
+.reporte-comercial {
+    max-width: 68rem;
+    margin: 0 auto;
+    color: #fff;
+}
+.reporte-comercial a { color: var(--sc-cyan, #38bdf8); }
+.reporte-comercial h1 { margin: .25rem 0 .5rem; font-size: 2rem; font-weight: 750; }
+.reporte-comercial h2 { margin: 1.25rem 0 .65rem; font-size: 1.2rem; font-weight: 700; }
+.etiqueta-comercial {
+    margin: 1rem 0 .2rem;
+    color: var(--sc-cyan, #38bdf8);
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+:is(#filtrosComerciales, #filtrosOperativos) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .85rem;
+    margin: 1.25rem 0;
+    padding: 1rem;
+    background: linear-gradient(110deg, #173572, #12475c);
+    border: 1px solid #42658e;
+    border-radius: .75rem;
+}
+body:not(.dashboard-neotech) .app-main :is(#filtrosComerciales, #filtrosOperativos) label {
+    display: grid;
+    gap: .25rem;
+    color: #fff !important;
+    font-size: .875rem !important;
+    font-weight: 600;
+}
+:is(#filtrosComerciales, #filtrosOperativos) :is(select, input, button) {
+    min-height: 2.5rem;
+    padding: .4rem .65rem;
+    border: 1px solid #7090bc;
+    border-radius: .4rem;
+    font: inherit;
+}
+:is(#filtrosComerciales, #filtrosOperativos) :is(select, input) { color-scheme: dark; }
+:is(#filtrosComerciales, #filtrosOperativos) button { background: #132b50; color: #fff; }
+:is(#filtrosComerciales, #filtrosOperativos) button[type="submit"] { background: var(--sc-primary, #4f46e5); }
+:is(#filtrosComerciales, #filtrosOperativos) button:disabled { opacity: .65; }
+.totales-comerciales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: .65rem;
+    margin: .7rem 0;
+}
+.totales-comerciales div { padding: .75rem; background: #142845; border: 1px solid #365575; border-radius: .6rem; }
+.totales-comerciales dt, .nota-comercial { font-size: .875rem; }
+.totales-comerciales dd { margin: .25rem 0 0; font-size: 1.3rem; font-weight: 700; }
+.nota-comercial { margin: .65rem 0; }
+.grafico-comercial { padding-left: 1.4rem; list-style: decimal; }
+.grafico-comercial li { margin-bottom: .65rem; font-size: .9rem; break-inside: avoid; }
+.grafico-comercial progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: .7rem;
+    margin-top: .25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #24456b;
+    color: #2dd4bf;
+    overflow: hidden;
+}
+.grafico-comercial progress::-webkit-progress-bar { background: #24456b; }
+.grafico-comercial progress::-webkit-progress-value { background: linear-gradient(90deg, #38bdf8, #2dd4bf); }
+.grafico-comercial progress::-moz-progress-bar { background: linear-gradient(90deg, #38bdf8, #2dd4bf); }
+.tabla-comercial { overflow-x: auto; border-radius: .6rem; }
+.tabla-comercial table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tabla-comercial th, .tabla-comercial td { padding: .65rem; border-bottom: 1px solid #365575; text-align: left; }
+body:not(.dashboard-neotech) .app-main .tabla-comercial thead th {
+    background: #184964;
+    color: #fff !important;
+    font-size: .8rem !important;
+}
+body:not(.dashboard-neotech) .app-main .tabla-comercial td { color: #fff; }
+.tabla-comercial :is(th, td):nth-child(n + 3) { text-align: right; }
+
+@media print {
+    .app-sidebar, .reporte-comercial .controles-comerciales, :is(#filtrosComerciales, #filtrosOperativos) { display: none; }
+    .app-shell { display: block; background: #fff; }
+    body:not(.dashboard-neotech) .app-main { padding: 0; overflow: visible; background: #fff; }
+    body:not(.dashboard-neotech) .app-main::before { display: none; }
+    .reporte-comercial, .etiqueta-comercial,
+    body:not(.dashboard-neotech) .app-main .tabla-comercial td { color: #17223b; }
+    .totales-comerciales div { background: #fff; border-color: #a5b3c5; }
+    .tabla-comercial { overflow: visible; }
+    body:not(.dashboard-neotech) .app-main .tabla-comercial thead th { background: #fff; color: #17223b !important; }
+    .tabla-comercial tr { break-inside: avoid; }
+    .grafico-comercial progress { print-color-adjust: exact; }
+}

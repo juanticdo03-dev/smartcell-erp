@@ -1,0 +1,88 @@
+{
+  "base_commit": "ca570cbef10d45078c4538f6256a14afd7c5e176",
+  "branch": "mejora/nexus-entrega1-inventario",
+  "implemented_on_lima": "2026-11-26",
+  "closed_on_lima": "2026-11-27",
+  "api_integration": {
+    "test": "tests/nexus_inventory_api.py",
+    "scenarios_passed": 10,
+    "failed": 0,
+    "uses_real_apis_and_sql_transactions": true
+  },
+  "original_regression": [
+    {
+      "test": "tests/vouchers_test.php",
+      "passed": 33,
+      "failed": 0,
+      "real_concurrency": true
+    },
+    {
+      "test": "tests/reparacion_qr_test.php",
+      "passed": 63,
+      "failed": 0
+    },
+    {
+      "test": "tests/reparacion_tecnicos_test.php",
+      "passed": 47,
+      "failed": 0
+    }
+  ],
+  "shared_header": {
+    "renders": 45,
+    "failed": 0
+  },
+  "responsive": {
+    "status": "PASS",
+    "geometry_cases": 56,
+    "denied_access_cases": 7
+  },
+  "mobile_dialogs": {
+    "status": "PASS",
+    "count": 5
+  },
+  "api_failure_screens": 6,
+  "resource_comparison": {
+    "api_calls_before": 17,
+    "api_calls_after": 17,
+    "new_assets": [
+      {
+        "file": "assets/css/nexus-modules.css",
+        "bytes": 11349,
+        "gzip_bytes": 3136
+      },
+      {
+        "file": "assets/js/nexus-modules.js",
+        "bytes": 4454,
+        "gzip_bytes": 1849
+      }
+    ],
+    "gzip_is_calculated_not_verified_http": true
+  },
+  "resume_checks": {
+    "status": "PASS",
+    "php_lints": 12,
+    "javascript_lints": 2,
+    "python_ast": "PASS",
+    "config_json": "PASS",
+    "fixture_rejection_checks": 2,
+    "router_guard_checks": 10,
+    "database_connections": 0,
+    "checked_at_utc": "2026-11-27T12:20:44Z"
+  },
+  "browser_flows": {
+    "status": "PARTIAL",
+    "final_saved_pass": [
+      "ubicaciones",
+      "etiquetas"
+    ],
+    "pending": "One uninterrupted full browser run of all six inventory flows"
+  },
+  "pending": [
+    "Excel parsing/import blocked by SheetJS CDN",
+    "New reusable sandbox router valid authenticated session against recreated isolated DB",
+    "Physical printer and real device checks",
+    "User acceptance before stages 2 and 3"
+  ],
+  "production_modified": false,
+  "sensitive_files_added": false
+}
